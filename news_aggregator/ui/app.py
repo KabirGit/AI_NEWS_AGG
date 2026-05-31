@@ -95,5 +95,21 @@ def main():
                 st.markdown("---")
 
 
+    # --- Unsubscribe section ---
+    with st.expander("🚫 Unsubscribe from email digest"):
+        unsub_email = st.text_input("Enter your email to unsubscribe", key="unsub_email")
+        if st.button("Unsubscribe"):
+            if unsub_email:
+                with session_scope(session_factory) as session:
+                    user_to_remove = session.query(User).filter(User.email == unsub_email).first()
+                    if user_to_remove:
+                        session.delete(user_to_remove)
+                        st.success(f"✅ {unsub_email} has been unsubscribed and removed.")
+                    else:
+                        st.error("Email not found. No action taken.")
+            else:
+                st.warning("Please enter an email address.")
+
+
 if __name__ == "__main__":
     main()

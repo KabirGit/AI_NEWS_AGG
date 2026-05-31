@@ -113,6 +113,9 @@ class Settings:
     weight_recency: float
     weight_source: float
 
+    # SBERT model
+    sbert_model: str
+
     # Email (SMTP)
     smtp_host: str | None
     smtp_port: int
@@ -146,6 +149,7 @@ class Settings:
             weight_similarity=_get_env_float("REC_WEIGHT_SIMILARITY", 0.6),
             weight_recency=_get_env_float("REC_WEIGHT_RECENCY", 0.3),
             weight_source=_get_env_float("REC_WEIGHT_SOURCE", 0.1),
+            sbert_model=_get_env("SBERT_MODEL", "all-MiniLM-L6-v2") or "all-MiniLM-L6-v2",
             smtp_host=_get_env("SMTP_HOST"),
             smtp_port=_get_env_int("SMTP_PORT", 587),
             smtp_user=_get_env("SMTP_USER"),
